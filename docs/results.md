@@ -53,5 +53,4 @@ subscription tier and time of day.
 | `gemini-3.1-pro-high` | — | 29s | 467s |
 | `gpt-oss-120b-medium` | 10s | 16s | 55s |
 
-These tables also appear in the README, which [bench/render_readme.py](../bench/render_readme.py)
-generates from `results/scores-tier{1,2,3}.json`.
+These tables come from `results/scores-tier{1,2,3}.json`.

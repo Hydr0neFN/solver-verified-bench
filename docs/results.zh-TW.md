@@ -38,7 +38,7 @@
 
 ## 延遲
 
-僅列覆蓋率足夠的層。**跨帳號不可比**——見 [ACCOUNT-PROVENANCE.md](../ACCOUNT-PROVENANCE.md)，不同訂閱層級與時段的服務容量不同。
+僅列覆蓋率足夠的層。**不同帳號的數字不能互比**——見 [ACCOUNT-PROVENANCE.md](../ACCOUNT-PROVENANCE.md)，不同訂閱層級與時段的服務容量不同。
 
 | model | tier 1 | tier 2 | tier 3 |
 |---|---|---|---|
@@ -48,4 +48,4 @@
 | `gemini-3.1-pro-high` | — | 29s | 467s |
 | `gpt-oss-120b-medium` | 10s | 16s | 55s |
 
-同一批表格在 README 裡也有一份，由 [bench/render_readme.py](../bench/render_readme.py) 依 `results/scores-tier{1,2,3}.json` 產生。
+以上表格的數字出自 `results/scores-tier{1,2,3}.json`。

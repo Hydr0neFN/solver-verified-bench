@@ -10,12 +10,14 @@ read that file for the full method.
 
 ## The runner
 
+The script still expects the layout from before publication (`bench/tasks/`, `tasks2/`, `tasks3/`, `out/`), while the repo has `tasks/tier1/` and `results/raw/`. It needs that fixed before it runs.
+
 `bench/run-model.sh <model-slug> [parallelism] [tiers] [budget]` takes one optional
 budget, for example `15m`, that overrides the per-tier print timeout. The runner gives
 tier 1 six minutes (`6m`, 420 in the elapsed-seconds unit) and tiers 2 and 3 ten minutes
 (`10m`, 700). It skips any cell that already has a non-empty output, so it is safe to
 re-run after a quota block. The default parallelism is six. It calls
-`agy -p <prompt> --model <slug> --output-format text`.
+`agy -p <prompt> --model <slug> --output-format text --print-timeout <t> --dangerously-skip-permissions`.
 
 ## Parallelism changes the result, so it is part of the method
 

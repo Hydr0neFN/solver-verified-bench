@@ -28,6 +28,6 @@ Empty replies are not silently dropped:
 
 The stderr markers the scorer looks for are `eligibility check failed`,
 `authentication required`, `quota` and `resource_exhausted` for infrastructure, and
-`timeout waiting for response` for a timeout. The timeout pin is at 590 s, because
+`timeout waiting for response` for a timeout. An empty, failed run of 590 s or more also counts as a timeout, because
 `agy --print-timeout` was 600 s for tiers 2 and 3. The elapsed-time table that separates
 a throttled run from a real time-out is in [bench.md](bench.md).

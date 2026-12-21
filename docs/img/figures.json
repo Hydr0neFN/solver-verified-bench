@@ -1,0 +1,35 @@
+{
+ "tier_means": {
+  "source": "results/scores-tier{1,2,3}.json (runs of 2026-08-30), mean of per-task means, as bench/score.py prints",
+  "models": [
+   "gemini-3.6-flash-high",
+   "gemini-3.7-flash-high",
+   "gemini-3.7-flash-medium",
+   "gemini-3.1-pro-high",
+   "gpt-oss-120b-medium"
+  ],
+  "tiers": {
+   "1": [
+    100,
+    100,
+    100,
+    100,
+    96.7
+   ],
+   "2": [
+    100,
+    95.5,
+    90.5,
+    97.6,
+    77.1
+   ],
+   "3": [
+    85,
+    85,
+    80,
+    45,
+    15
+   ]
+  }
+ }
+}

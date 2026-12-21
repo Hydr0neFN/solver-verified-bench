@@ -14,7 +14,7 @@ results. Details per file are in [truth/README.md](../truth/README.md) and in th
   against, so `bench/verify_tier1.py` re-derives every computable answer from scratch
   and compares it with the key. It reports **8 verified, 0 mismatched, 7 not computable**.
   The seven are listed by name in its output.
-- **Tier 2.** `generated-tier2.json` holds the raw solver output; `tier2.json` is the
+- **Tier 2.** 8 of the 14 answers are computed by `bench/make_tier2.py`; F04, F05, H7, H9, H10 and H12 are written into the generator by hand. `generated-tier2.json` holds the generator output; `tier2.json` is the
   curated key. Both are checked in, so the difference can be audited.
 - **Tier 3.** The curated key holds the same values as the generated one; only the
   wrapper changed. `bench/audit_ambiguity.py` enumerates a 64-rule family and confirms
@@ -36,6 +36,6 @@ can favour one. Both are documented inline in `truth/tier2.json`.
 
 A third item was audited and survived. On one composite grid rule all models converged
 on the same wrong grid, which usually signals an ambiguous task. `bench/audit_ambiguity.py`
-enumerates a 64-rule family and confirms the examples pin the rule uniquely, and that
-both parity values are demonstrated for every column the query depends on. The task is
+enumerates a 64-rule family: two rules fit all four examples and both give the same answer on the query, so the examples
+pin the answer within that family. The task is
 sound; the models simply got it wrong together.
