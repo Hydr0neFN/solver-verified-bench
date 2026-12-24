@@ -20,7 +20,7 @@
 
 每格的分數在 [docs/results.zh-TW.md](docs/results.zh-TW.md)。`⚠` 表示有格子的 trial 數不到該層目標，`partial` 表示有題目沒跑、不給平均。延遲表也在那裡；兩個訂閱帳號的延遲不能互比，見 [ACCOUNT-PROVENANCE.md](ACCOUNT-PROVENANCE.md)。
 
-## 三個踩過的坑
+## 量測上的三個問題與對策
 
 **每個模型都答錯，先懷疑答案。** 有一題問 IEEE 754 binary64 能精確表示的最大整數，key 寫 `2^53`，所有模型都回 `2^1024 - 2^971`。模型是對的，`2^53` 回答的是另一個問題。這條規則抓出兩個錯的 key，修正對所有模型一視同仁，見 [docs/answer-keys.zh-TW.md](docs/answer-keys.zh-TW.md)。
 
