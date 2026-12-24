@@ -20,9 +20,9 @@ That task is `H1_arc2`: infer a rule from four pairs of 4×4 bit grids (rotate 9
 
 Per-task scores are in [docs/results.md](docs/results.md). `⚠` marks a row with a cell below the trial target, `partial` means missing tasks and no mean. The latency table is there too; it cannot be compared across the two subscription accounts, see [ACCOUNT-PROVENANCE.md](ACCOUNT-PROVENANCE.md).
 
-## Three things that went wrong
+## Three measurement faults, and how they were handled
 
-**When every model misses, suspect the key.** One task asks for the largest integer IEEE 754 binary64 represents exactly. My key said `2^53`; every model said `2^1024 - 2^971`. They were right, `2^53` answers a different question. The same rule caught a second bad key, and both fixes apply to all models alike: [docs/answer-keys.md](docs/answer-keys.md).
+**When every model misses, suspect the key.** One task asks for the largest integer IEEE 754 binary64 represents exactly. The key said `2^53`; every model said `2^1024 - 2^971`. The models were right: `2^53` answers a different question. The same rule caught a second bad key, and both fixes apply to all models alike: [docs/answer-keys.md](docs/answer-keys.md).
 
 **Parallelism changes the score.** With three tier-3 cells running at once, one model failed at a flat ~201 s every time with an empty reply. Run alone with a 15-minute budget it solved the same task in 3 min 14 s. That was throttling, and scoring it would have recorded "cannot solve".
 
